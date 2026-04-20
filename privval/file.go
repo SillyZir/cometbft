@@ -305,6 +305,9 @@ func (pv *FilePV) String() string {
 // a previously signed vote (ie. we crashed after signing but before the vote hit the WAL).
 // Extension signatures are always signed for non-nil precommits (even if the data is empty).
 func (pv *FilePV) signVote(chainID string, vote *cmtproto.Vote) error {
+	if vote == nil {
+		return errors.New("cannot sign nil vote")
+	}
 	height, round, step := vote.Height, vote.Round, voteToStep(vote)
 
 	lss := pv.LastSignState
